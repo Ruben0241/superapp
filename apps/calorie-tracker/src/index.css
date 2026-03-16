@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+/* ── Design Tokens ── */
+:root {
+  --bg:             #FAFAF7;
+  --bg-secondary:   #F3F2EE;
+  --card:           #FFFFFF;
+  --dark:           #1C1917;
+  --dark-secondary: #44403C;
+  --muted:          #A8A29E;
+  --muted-light:    #D6D3D1;
+  --border:         #E7E5E4;
+  --border-light:   #F5F5F4;
+  --accent:         #059669;
+  --accent-light:   #D1FAE5;
+  --accent-dark:    #047857;
+  --danger:         #DC2626;
+  --danger-light:   #FEE2E2;
+  --protein:        #6366F1;
+  --carbs:          #F59E0B;
+  --fat:            #EC4899;
+  --overlay:        rgba(28, 25, 23, 0.4);
+
+  --shadow-sm: 0 1px 2px rgba(28,25,23,0.04);
+  --shadow-md: 0 4px 12px rgba(28,25,23,0.06);
+  --shadow-lg: 0 12px 32px rgba(28,25,23,0.08);
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  scrollbar-width: none;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg);
+  color: var(--dark);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+/* Subtle grain texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.015;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px;
+}
+
+/* ── Typography ── */
+.text-display  { font-size: 2.5rem;    font-weight: 800; letter-spacing: -0.025em; line-height: 1; }
+.text-headline { font-size: 1.25rem;   font-weight: 700; letter-spacing: -0.015em; }
+.text-title    { font-size: 1rem;      font-weight: 600; }
+.text-body     { font-size: 0.9375rem; font-weight: 400; }
+.text-caption  { font-size: 0.8125rem; font-weight: 500; color: var(--muted); }
+.text-micro    { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.tabular-nums  { font-variant-numeric: tabular-nums; }
+
+/* ── Interactive ── */
+button,
+a,
+[role="button"] {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+button:active,
+a:active {
+  transform: scale(0.97);
+}
+
+/* Touch target minimums */
+button,
+a,
+[role="button"] {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+button.icon-sm {
+  min-height: 32px;
+  min-width: 32px;
+}
+
+/* ── Inputs ── */
+input[type="text"],
+input[type="number"],
+input[type="search"],
+input[type="time"] {
+  font-family: inherit;
+  font-size: 0.9375rem;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  background: var(--card);
+  color: var(--dark);
+  outline: none;
+  transition: border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input:focus {
+  border-color: var(--accent);
+}
+
+/* Remove number spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* ── Range slider ── */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 100px;
+  background: var(--border);
+  outline: none;
+  width: 100%;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15), 0 0 0 1.5px var(--accent);
+  cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15), 0 0 0 1.5px var(--accent);
+  border: none;
+  cursor: pointer;
+}
+
+/* ── Animations ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in-up { animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-fade-in    { animation: fadeIn  0.3s ease forwards; }
+.animate-scale-in   { animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+/* Stagger delays */
+.delay-1 { animation-delay: 0.05s; opacity: 0; }
+.delay-2 { animation-delay: 0.1s;  opacity: 0; }
+.delay-3 { animation-delay: 0.15s; opacity: 0; }
+.delay-4 { animation-delay: 0.2s;  opacity: 0; }
+.delay-5 { animation-delay: 0.25s; opacity: 0; }
+
+/* ── Safe areas ── */
+.safe-top    { padding-top:    max(env(safe-area-inset-top), 48px); }
+.safe-bottom { padding-bottom: max(env(safe-area-inset-bottom), 16px); }
+
+/* ── Scroll snap ── */
+.scroll-snap-x           { scroll-snap-type: x mandatory; overflow-x: auto; }
+.scroll-snap-x > *       { scroll-snap-align: start; }
+
+/* ── Selection ── */
+::selection {
+  background: var(--accent-light);
+  color: var(--accent-dark);
+}
